@@ -18,15 +18,17 @@
     <div class="tab-pane fade show active" id="search-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
         <p>Enter the name of a podcast or some search terms (uses the iTunes podcast library).</p>
 
-        <form class="row row-cols-md-auto g-3 align-items-end" method="get">
+        <form class="row g-3 align-items-end" method="get">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
-            <div class="col-12">
+            <div class="col-12 col-md">
                 <label class="form-label" asp-for="Search"></label>
-            </div>
-            <div class="col-12">
                 <input autofocus class="form-control" asp-for="Search"/>
             </div>
-            <div class="col-12">
+            <div class="col-12 col-md-5 col-lg-4">
+                <label class="form-label" asp-for="Country"></label>
+                <select class="form-select" asp-for="Country" asp-items="SearchModel.Countries"></select>
+            </div>
+            <div class="col-12 col-md-auto d-grid">
                 <button type="submit" class="btn btn-primary">Search</button>
             </div>
         </form>
